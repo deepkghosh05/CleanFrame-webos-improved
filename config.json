@@ -5,7 +5,7 @@
   "showLabels": true,
   "idleMinutes": 10,
   "weather": null,
-  "buttons": ["inputs", "apps", "settings", "screensaver"],
+  "buttons": ["home", "inputs", "apps", "settings", "screensaver"],
   "apps": [
     "Netflix",
     "Hulu",
