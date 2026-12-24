@@ -19,7 +19,7 @@ import tarfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = "deepkghosh05/CleanFrame-webos-improved"
 RAW = "https://raw.githubusercontent.com/%s/main/" % REPO
-BUTTONS = {"screensaver", "apps", "settings", "home"}
+BUTTONS = {"inputs", "screensaver", "apps", "settings", "home"}
 MTIME = 315532800  # fixed, so the same files always give the same package
 
 
