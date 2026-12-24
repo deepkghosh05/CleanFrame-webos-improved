@@ -13,19 +13,19 @@
       "shortDescription": "A quiet home screen, set up from a GitHub repository.",
       "manifest": {
         "id": "com.deepkghosh.cleanframe",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "type": "web",
         "title": "CleanFrame Lite",
         "appDescription": "A quiet home screen, set up from a GitHub repository.",
         "iconUri": "https://raw.githubusercontent.com/deepkghosh05/CleanFrame-webos-improved/main/app/icon.png",
         "sourceUrl": "https://github.com/deepkghosh05/CleanFrame-webos-improved",
         "rootRequired": "optional",
-        "ipkUrl": "https://raw.githubusercontent.com/deepkghosh05/CleanFrame-webos-improved/main/dist/cleanframe_1.1.0.ipk",
+        "ipkUrl": "https://raw.githubusercontent.com/deepkghosh05/CleanFrame-webos-improved/main/dist/cleanframe_1.2.0.ipk",
         "ipkHash": {
-          "sha256": "145d2e224bc3951ec3d2f6bdefcecc6a3ed2faec896b884571d82c3b9430f5f4"
+          "sha256": "32dac207ef3c62f15ecb682402438549cb7da433b1da897841d249b92a15bcd4"
         },
-        "ipkSize": 509174,
-        "contentHash": "f93d40474e990c23580bf3432d0b06ee221b020135fef4865eb68e92dbbf4929"
+        "ipkSize": 509320,
+        "contentHash": "6f1616f8c5cf793070d3c78a6003dcc575793d9ecf2a01639c20eddf95df9485"
       }
     }
   ]

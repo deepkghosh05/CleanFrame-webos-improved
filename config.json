@@ -11,9 +11,6 @@
     "Hulu",
     "YouTube",
     "Prime Video",
-    "Apple TV",
-    "Spotify",
-    { "app": "HDMI 2", "name": "Xbox", "icon": "xbox" },
-    "HDMI 1"
+    { "app": "HDMI 2", "name": "Xbox", "icon": "xbox" }
   ]
 }
