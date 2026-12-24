@@ -5,16 +5,15 @@
   "showLabels": true,
   "idleMinutes": 10,
   "weather": null,
-  "buttons": ["screensaver", "apps", "settings"],
+  "buttons": ["inputs", "apps", "settings", "screensaver"],
   "apps": [
     "Netflix",
     "Hulu",
     "YouTube",
-    "Disney+",
     "Prime Video",
-    "HBO Max",
     "Apple TV",
     "Spotify",
+    { "app": "HDMI 2", "name": "Xbox", "icon": "xbox" },
     "HDMI 1"
   ]
 }

@@ -21,7 +21,7 @@ If the file has a mistake, the TV says so and keeps the last working version. If
 | `showLabels` | `false` hides the app names |
 | `idleMinutes` | Minutes until the black screen with a moving clock, which protects the OLED panel. `0` turns it off |
 | `weather` | `null`, or `{ "latitude": 40.7, "longitude": -74.0 }`. Add `"celsius": true` for Celsius |
-| `buttons` | Any of `screensaver`, `apps`, `settings`, `home` (LG's own home screen) |
+| `buttons` | Any of `inputs` (HDMI picker), `apps`, `settings`, `screensaver`, `home` (LG's own home screen) |
 
 This repository has to stay public for the TV to read it, so don't put anything private in it.
 
@@ -34,10 +34,12 @@ To change a label or icon, use the long form:
 ```json
 "apps": [
   "Netflix",
-  { "app": "HDMI 1", "name": "PlayStation", "icon": "playstation" },
+  { "app": "HDMI 2", "name": "Xbox", "icon": "xbox" },
   { "app": "Peacock", "icon": "icons/peacock.png" }
 ]
 ```
+
+An HDMI port with a tile in the dock shows the same name and icon under **Inputs**.
 
 `icon` is a name from [`app/icons`](app/icons), a file you add to this repository, or an `https://` address. Without one, the app's own icon is used, and then its initials. If a name doesn't match, add the webOS app ID as `"id"`.
 
@@ -58,6 +60,14 @@ https://raw.githubusercontent.com/deepkghosh05/CleanFrame-webos-improved/main/re
 ```
 
 Then install **CleanFrame Lite** from the app list.
+
+## Open it with the Home button
+
+Install [Home Chooser](https://github.com/webosbrew/home-chooser) from Homebrew Channel, open it, pick **CleanFrame Lite** and confirm. To go back, pick LG Home there.
+
+## Update
+
+Edits to `config.json` and `custom.css` need no update. When the app itself changes, open **CleanFrame Lite** in Homebrew Channel and select **Update**.
 
 ## Change the app itself
 

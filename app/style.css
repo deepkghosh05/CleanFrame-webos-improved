@@ -23,6 +23,13 @@ body { font: 400 28px/1.3 Manrope, sans-serif; color: var(--text); }
 #buttons img { width: 30px; height: 30px; margin-right: 18px; }
 #buttons .on { background: var(--accent); }
 
+#inputs { display: none; position: absolute; z-index: 1; left: 896px; top: 154px; width: 560px; padding: 14px; border-radius: 44px; background: rgba(14, 18, 20, .94); }
+.show-inputs #inputs { display: block; }
+#inputs div { display: flex; align-items: center; height: 92px; padding: 0 28px; border-radius: 30px; font-size: 32px; font-weight: 500; }
+#inputs img { width: 44px; height: 44px; margin-right: 26px; object-fit: contain; }
+#inputs small { margin-left: auto; font-size: 24px; font-weight: 400; opacity: .7; }
+#inputs .on { background: var(--accent); }
+
 /* The dock's frosted glass is one small blurred canvas, drawn once per wallpaper. */
 #dock { position: absolute; left: 96px; top: 676px; width: 1728px; height: 232px; border-radius: 52px; overflow: hidden; }
 #glass { position: absolute; left: -96px; top: -676px; width: 1920px; height: 1080px; }

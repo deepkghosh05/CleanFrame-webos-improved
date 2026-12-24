@@ -26,14 +26,15 @@
     'applemusic', 'hbomax', 'paramountplus', 'spotify', 'tubi', 'twitch', 'crunchyroll', 'stremio', 'plex',
     'jellyfin', 'emby', 'fubo', 'starz', 'playstation', 'xbox', 'nintendo_switch', 'steam'];
   var BUTTONS = {
+    inputs: ['Inputs', 'device-hdmi', openInputs],
     screensaver: ['Screensaver', 'art', function () { setIdle(true); }],
     apps: ['All apps', 'apps', openAll],
     settings: ['Settings', 'settings', function () { launch(['com.palm.app.settings'], 'Settings'); }],
     home: ['LG Home', 'home', function () { launch(['com.webos.app.home'], 'LG Home'); }]
   };
 
-  var config = null, configText = '', badText = '', installed = [], tiles = [], buttons = [];
-  var zone = 'dock', dockAt = 0, buttonAt = 0, gridAt = 0, idle = false, idleSince = 0;
+  var config = null, configText = '', badText = '', installed = [], tiles = [], buttons = [], inputs = [];
+  var zone = 'dock', dockAt = 0, buttonAt = 0, gridAt = 0, inputAt = 0, idle = false, idleSince = 0;
   var idleTimer, syncTimer, clockTimer, toastTimer, wallTimer, wallAt = 0, wallShown = '', weatherAt = 0;
 
   function $(id) { return document.getElementById(id); }
@@ -219,6 +220,54 @@
     focus();
   }
 
+  /* The TV's HDMI ports. A port that has a tile in the dock keeps that name and icon. */
+  function openInputs() {
+    zone = 'inputs';
+    inputAt = 0;
+    document.body.classList.add('show-inputs');
+    drawInputs({});
+    function use(res) {
+      if (!res || !Array.isArray(res.devices) || !res.devices.length) return false;
+      var state = {};
+      res.devices.forEach(function (d) {
+        var m = /^HDMI_?([1-4])$/i.exec(d && d.id);
+        if (m) state[m[1]] = d.connected === true ? 'Connected' : 'Nothing connected';
+      });
+      if (zone === 'inputs') drawInputs(state);
+      return true;
+    }
+    luna('com.webos.service.eim/getAllInputStatus', {}, function (res) {
+      if (!use(res)) lunaAsRoot('com.webos.service.eim/getAllInputStatus', {}, use);
+    });
+  }
+
+  function drawInputs(state) {
+    var box = $('inputs'), known = Object.keys(state).length > 0;
+    box.textContent = '';
+    inputs = ['1', '2', '3', '4'].filter(function (n) { return !known || state[n]; }).map(function (n) {
+      var port = 'HDMI ' + n, id = 'com.webos.app.hdmi' + n;
+      var tile = tiles.filter(function (t) { return t.ids[0] === id; })[0] || toTile(port);
+      return { ids: [id], name: tile.name, icon: tile.icon, own: '', note: tile.name === port ? state[n] || '' : state[n] ? port + ' · ' + state[n] : port };
+    });
+    inputs.forEach(function (input, i) {
+      var row = el('div');
+      row.appendChild(art(input).firstChild);
+      row.appendChild(el('span', '', input.name));
+      row.appendChild(el('small', '', input.note));
+      row.onmouseenter = function () { inputAt = i; focus(); };
+      row.onclick = press;
+      box.appendChild(row);
+    });
+    inputAt = clamp(inputAt, inputs.length - 1);
+    focus();
+  }
+
+  function closeInputs() {
+    zone = buttons.length ? 'buttons' : 'dock';
+    document.body.classList.remove('show-inputs');
+    focus();
+  }
+
   // ---------------------------------------------------------------- focus and keys
   function mark(box, at) {
     for (var i = 0; i < box.children.length; i++) box.children[i].classList.toggle('on', i === at);
@@ -228,6 +277,7 @@
   function focus(byPointer) {
     var track = $('track'), first = track.children[1], width, scroll, row, grid;
     mark($('buttons'), zone === 'buttons' ? buttonAt : -1);
+    mark($('inputs'), zone === 'inputs' ? inputAt : -1);
     track.className = zone === 'dock' && tiles.length ? '' : 'off';
     if (first && zone !== 'all') {
       width = first.offsetWidth;
@@ -258,6 +308,7 @@
   function press() {
     if (zone === 'dock' && tiles[dockAt]) launch(tiles[dockAt].ids, tiles[dockAt].name);
     else if (zone === 'buttons' && buttons[buttonAt]) BUTTONS[buttons[buttonAt]][2]();
+    else if (zone === 'inputs' && inputs[inputAt]) { launch(inputs[inputAt].ids, inputs[inputAt].name); closeInputs(); }
     else if (zone === 'all' && installed[gridAt]) launch([installed[gridAt].id], installed[gridAt].name);
   }
 
@@ -269,6 +320,9 @@
     } else if (zone === 'buttons') {
       if (dy > 0) zone = 'dock';
       buttonAt = clamp(buttonAt + dx, buttons.length - 1);
+    } else if (zone === 'inputs') {
+      if (dx || inputAt + dy < 0) { closeInputs(); return; }
+      inputAt = clamp(inputAt + dy, inputs.length - 1);
     } else {
       target = gridAt + dx + dy * COLUMNS;
       if (dy > 0 && target >= installed.length && Math.floor(gridAt / COLUMNS) < Math.floor((installed.length - 1) / COLUMNS)) target = installed.length - 1;
@@ -287,13 +341,23 @@
     else if (code === 40) move(0, 1);
     else if (code === 13 && !e.repeat) press();
     else if ((code === 461 || code === 27 || code === 8) && zone === 'all') closeAll();
+    else if ((code === 461 || code === 27 || code === 8) && zone === 'inputs') closeInputs();
+  });
+  // The Home button while CleanFrame is already open: go back to the dock.
+  document.addEventListener('webOSRelaunch', function () {
+    if (zone === 'all') closeAll();
+    if (zone === 'inputs') closeInputs();
+    zone = 'dock';
+    dockAt = 0;
+    setIdle(false);
+    focus();
   });
   document.addEventListener('mousemove', awake);
   document.addEventListener('click', function (e) { if (awake()) e.stopPropagation(); }, true);
   document.addEventListener('wheel', function (e) {
     if (awake()) return;
     var step = e.deltaY > 0 ? 1 : -1;
-    if (zone === 'all') move(0, step); else if (zone === 'dock') move(step, 0);
+    if (zone === 'all' || zone === 'inputs') move(0, step); else if (zone === 'dock') move(step, 0);
   });
 
   // ---------------------------------------------------------------- idle screen
@@ -381,7 +445,7 @@
       idleMinutes: minutes(c.idleMinutes, 10),
       clock24h: c.clock24h === true,
       showLabels: c.showLabels !== false,
-      buttons: (Array.isArray(c.buttons) ? c.buttons : ['screensaver', 'apps', 'settings'])
+      buttons: (Array.isArray(c.buttons) ? c.buttons : ['inputs', 'apps', 'settings', 'screensaver'])
         .filter(function (b) { return Object.prototype.hasOwnProperty.call(BUTTONS, b); }),
       weather: w && typeof w.latitude === 'number' && typeof w.longitude === 'number' ? w : null
     };
@@ -395,6 +459,7 @@
     weatherAt = 0;
     if (zone === 'buttons' && !config.buttons.length) zone = 'dock';
     drawButtons();
+    if (zone === 'inputs') closeInputs();
     drawDock();
     startWalls();
     tick();
