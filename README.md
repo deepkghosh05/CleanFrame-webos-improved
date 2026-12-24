@@ -27,7 +27,7 @@ This repository has to stay public for the TV to read it, so don't put anything 
 
 ### Apps
 
-Use the app's name as the TV shows it. **All apps** on the TV lists every name. `HDMI 1` to `HDMI 4` work too.
+Use the app's name as the TV shows it. **All apps** on the TV lists every name, with LG's own home screen as the first tile. `HDMI 1` to `HDMI 4` work too.
 
 To change a label or icon, use the long form:
 

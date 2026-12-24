@@ -34,6 +34,8 @@
   };
 
   var config = null, configText = '', badText = '', installed = [], tiles = [], buttons = [], inputs = [];
+  var LG_HOME = { id: 'com.webos.app.home', name: 'LG Home', icon: '' };
+  var grid = [LG_HOME]; // All apps: LG's own home screen first, then everything installed
   var zone = 'dock', dockAt = 0, buttonAt = 0, gridAt = 0, inputAt = 0, idle = false, idleSince = 0;
   var idleTimer, syncTimer, clockTimer, toastTimer, wallTimer, wallAt = 0, wallShown = '', weatherAt = 0;
 
@@ -110,6 +112,7 @@
           return { id: a.id, name: a.title, icon: icon.charAt(0) === '/' ? 'file://' + icon : icon };
         })
         .sort(function (a, b) { return a.name.localeCompare(b.name, 'en'); });
+      grid = [LG_HOME].concat(installed.filter(function (a) { return a.id !== LG_HOME.id; }));
       drawDock();
       if (zone === 'all') drawAll();
       return true;
@@ -198,18 +201,19 @@
   }
 
   function drawAll() {
-    var grid = $('grid');
-    grid.textContent = '';
-    installed.forEach(function (a, i) {
-      grid.appendChild(tileNode(toTile({ app: a.name, id: a.id }),
+    var box = $('grid');
+    box.textContent = '';
+    grid.forEach(function (a, i) {
+      box.appendChild(tileNode(toTile({ app: a.name, id: a.id, icon: a === LG_HOME ? 'home' : '' }),
         function () { gridAt = i; focus(true); }, press));
     });
-    gridAt = clamp(gridAt, installed.length - 1);
+    gridAt = clamp(gridAt, grid.length - 1);
     focus();
   }
 
   function openAll() {
     zone = 'all';
+    gridAt = 0;
     document.body.classList.add('show-all');
     drawAll();
     if (!installed.length) readInstalled();
@@ -275,12 +279,13 @@
 
   /* byPointer: the pointer chose this tile, so do not scroll it from under the pointer. */
   function focus(byPointer) {
-    var track = $('track'), first = track.children[1], width, scroll, row, grid;
+    var track = $('track'), first = track.children[1], width, scroll, row, box;
     mark($('buttons'), zone === 'buttons' ? buttonAt : -1);
     mark($('inputs'), zone === 'inputs' ? inputAt : -1);
     track.className = zone === 'dock' && tiles.length ? '' : 'off';
     if (first && zone !== 'all') {
       width = first.offsetWidth;
+      $('focus').style.width = width + 'px';
       $('focus').style.transform = 'translateX(' + dockAt * width + 'px)';
       if (!byPointer) {
         scroll = track.scroll || 0;
@@ -292,16 +297,15 @@
       }
     }
     if (zone === 'all') {
-      grid = $('grid');
-      mark(grid, gridAt);
+      box = $('grid');
+      mark(box, gridAt);
       if (!byPointer) {
         row = Math.floor(gridAt / COLUMNS);
-        grid.row = Math.max(Math.min(grid.row || 0, row), row - 3);
-        grid.style.transform = 'translateY(' + -grid.row * 200 + 'px)';
+        box.row = Math.max(Math.min(box.row || 0, row), row - 3);
+        box.style.transform = 'translateY(' + -box.row * 200 + 'px)';
       }
-      $('hint').textContent = installed.length
-        ? 'To put this on the home screen, add "' + installed[gridAt].name + '" to config.json'
-        : 'Reading the app list from the TV…';
+      $('hint').textContent = grid[gridAt] === LG_HOME ? 'The original LG home screen'
+        : 'To put this on the home screen, add "' + grid[gridAt].name + '" to config.json';
     }
   }
 
@@ -309,7 +313,7 @@
     if (zone === 'dock' && tiles[dockAt]) launch(tiles[dockAt].ids, tiles[dockAt].name);
     else if (zone === 'buttons' && buttons[buttonAt]) BUTTONS[buttons[buttonAt]][2]();
     else if (zone === 'inputs' && inputs[inputAt]) { launch(inputs[inputAt].ids, inputs[inputAt].name); closeInputs(); }
-    else if (zone === 'all' && installed[gridAt]) launch([installed[gridAt].id], installed[gridAt].name);
+    else if (zone === 'all' && grid[gridAt]) launch([grid[gridAt].id], grid[gridAt].name);
   }
 
   function move(dx, dy) {
@@ -325,8 +329,8 @@
       inputAt = clamp(inputAt + dy, inputs.length - 1);
     } else {
       target = gridAt + dx + dy * COLUMNS;
-      if (dy > 0 && target >= installed.length && Math.floor(gridAt / COLUMNS) < Math.floor((installed.length - 1) / COLUMNS)) target = installed.length - 1;
-      if (target >= 0 && target < installed.length) gridAt = target;
+      if (dy > 0 && target >= grid.length && Math.floor(gridAt / COLUMNS) < Math.floor((grid.length - 1) / COLUMNS)) target = grid.length - 1;
+      if (target >= 0 && target < grid.length) gridAt = target;
     }
     focus();
   }

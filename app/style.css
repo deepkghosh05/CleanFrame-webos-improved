@@ -34,11 +34,12 @@ body { font: 400 28px/1.3 Manrope, sans-serif; color: var(--text); }
 #dock { position: absolute; left: 96px; top: 676px; width: 1728px; height: 232px; border-radius: 52px; overflow: hidden; }
 #glass { position: absolute; left: -96px; top: -676px; width: 1920px; height: 1080px; }
 #tint { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: var(--tint); }
-#track { position: absolute; left: 16px; top: 16px; height: 200px; display: flex; transition: transform .18s ease-out; will-change: transform; }
+#track { position: absolute; left: 16px; top: 16px; min-width: 1696px; height: 200px; display: flex; transition: transform .18s ease-out; will-change: transform; }
 #focus { position: absolute; left: 0; top: 0; width: var(--tile); height: 200px; border-radius: 38px; background: var(--accent); transition: transform .18s ease-out; will-change: transform; }
 #track.off #focus { opacity: 0; }
 
 .tile { position: relative; flex: none; width: var(--tile); height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#track .tile { flex: 1 0 auto; } /* fewer than six apps share the full width */
 .tile .art { height: 104px; width: 100%; display: flex; align-items: center; justify-content: center; }
 .tile img { max-width: 190px; max-height: 92px; }
 .tile img.mono { height: 92px; }
