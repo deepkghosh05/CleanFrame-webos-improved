@@ -1,0 +1,20 @@
+{
+  "wallpaper": "wallpapers/misty.jpg",
+  "wallpaperMinutes": 0,
+  "clock24h": false,
+  "showLabels": true,
+  "idleMinutes": 10,
+  "weather": null,
+  "buttons": ["screensaver", "apps", "settings"],
+  "apps": [
+    "Netflix",
+    "Hulu",
+    "YouTube",
+    "Disney+",
+    "Prime Video",
+    "HBO Max",
+    "Apple TV",
+    "Spotify",
+    "HDMI 1"
+  ]
+}

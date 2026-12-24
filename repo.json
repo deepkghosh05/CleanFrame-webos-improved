@@ -1,0 +1,32 @@
+{
+  "paging": {
+    "page": 1,
+    "count": 1,
+    "maxPage": 1,
+    "itemsTotal": 1
+  },
+  "packages": [
+    {
+      "id": "com.deepkghosh.cleanframe",
+      "title": "CleanFrame Lite",
+      "iconUri": "https://raw.githubusercontent.com/deepkghosh05/CleanFrame-webos-improved/main/app/icon.png",
+      "shortDescription": "A quiet home screen, set up from a GitHub repository.",
+      "manifest": {
+        "id": "com.deepkghosh.cleanframe",
+        "version": "1.0.0",
+        "type": "web",
+        "title": "CleanFrame Lite",
+        "appDescription": "A quiet home screen, set up from a GitHub repository.",
+        "iconUri": "https://raw.githubusercontent.com/deepkghosh05/CleanFrame-webos-improved/main/app/icon.png",
+        "sourceUrl": "https://github.com/deepkghosh05/CleanFrame-webos-improved",
+        "rootRequired": "optional",
+        "ipkUrl": "https://raw.githubusercontent.com/deepkghosh05/CleanFrame-webos-improved/main/dist/cleanframe_1.0.0.ipk",
+        "ipkHash": {
+          "sha256": "c555bd7f1fdccb8000105b5195d60a5c76da617d08c42eafd307823ab99c3c49"
+        },
+        "ipkSize": 508208,
+        "contentHash": "367ccbe0ef4dd2bcf8ab131aeaacc62b7e057d558dbf1f1245f9eba45f811100"
+      }
+    }
+  ]
+}

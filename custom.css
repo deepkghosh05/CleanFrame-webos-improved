@@ -1,0 +1,6 @@
+/* Optional style changes. The TV loads this file live, like config.json.
+ * Uncomment or add rules, commit, and the TV picks them up.
+ *
+ * :root { --tile: 240px; --accent: rgba(255, 255, 255, .24); --text: #f4f1ea; }
+ * #clock { font-size: 72px; }
+ */
